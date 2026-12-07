@@ -19,6 +19,7 @@ Most crashes on the MPC Sample happen because of a mismatch between firmware **1
 - [Multi-OS bootloaders](#multi-os-bootloaders)
 - [Plugins, catalogs, and SDK](#plugins-catalogs-and-sdk)
 - [Developer frameworks, emulators, and tools](#developer-frameworks-emulators-and-tools)
+- [Free legal samples, breaks, and instruments](#free-legal-samples-breaks-and-instruments)
 - [Guides](#guides)
 - [Hardware reference](#hardware-reference)
 - [Communities](#communities)
@@ -80,7 +81,7 @@ Keep stock firmware and multiple custom OSes on one microSD card and choose at p
 
 Desktop VST2/VST3 binaries will not load on the MPC Sample. Stock firmware 1.4.0.8 runs **64-bit ARM (`aarch64`) Linux VST2 effect plugins** as Knob FX only (up to 6 mapped parameters), loaded in-process without crash isolation. See [Installing plugins](docs/installing-plugins.md) before testing.
 
-- [MPC Plugin Builder SDK](https://github.com/inmusic-software/mpc-plugin-builder-sdk) - Official MIT-licensed SDK from inMusic/Akai for building native ARM64 Knob FX effects (and instruments for larger MPCs) in C++ on Linux, macOS, or Windows using Zig or GNU toolchains.
+- [MPC Plugin Builder SDK](https://github.com/inmusic-software/mpc-plugin-builder-sdk) - Official MIT-licensed SDK from inMusic/Akai for building native ARM64 Knob FX effects (and instruments for larger MPCs) in C++ on Linux, macOS, or Windows using Zig or GNU toolchains (see our [Beat Stutter walkthrough](docs/building-a-knob-fx-plugin.md)).
 - [Open MPC Plugin Catalog](https://open-mpc.github.io/) - Checksummed community catalog of free standalone VST2 plugins, add-ins, and device patches with MPC Sample compatibility labels.
 - [open-mpc/mpc-vst-plugins](https://github.com/open-mpc/mpc-vst-plugins) - Community porting toolchain, Skin Studio, benchmarks, and the essential [MPC Sample platform brief](https://github.com/open-mpc/mpc-vst-plugins/blob/main/docs/MPC_SAMPLE.md).
 - [MPC VST](https://mpcvst.com/) - Directory of free standalone MPC effect and instrument plugins.
@@ -100,11 +101,21 @@ Desktop VST2/VST3 binaries will not load on the MPC Sample. Stock firmware 1.4.0
 - [MPC Sample Secrets](https://github.com/c1t1zen1/MPC-Sample-Secrets) - Reference indexing hardware shortcuts, hidden menus, firmware tables, and internal FX parameters.
 - [MP DOOM](https://github.com/fomoPhil/mp-doom) - Playable DOOM port for the MPC Sample (runs directly or via MP Selector).
 
+## Free legal samples, breaks, and instruments
+
+Melodee and RHYTHMER OS stream `.sfz`, `.sf2`, `.dspreset`, and WAV files straight from the microSD card, so a 64–128 GB card turns the MPC Sample into a deep standalone instrument and breakbeat library:
+
+- [SFZ Instruments (GitHub Org)](https://github.com/sfzinstruments) - Large collection of free, open-source SFZ multisampled instruments including [jRhodes3c (1977 Rhodes Mark I)](https://github.com/sfzinstruments/jlearman.jRhodes3c) and [SplendidGrandPiano (Steinway)](https://github.com/sfzinstruments/SplendidGrandPiano).
+- [GeneralUser GS SoundFont](https://github.com/mrbumpy409/GeneralUser-GS) - Compact, well-balanced General MIDI / GS `.sf2` SoundFont covering 128 instruments (pianos, strings, brass, organs, basses, and drum kits) in a single ~30 MB file.
+- [Dirt-Samples](https://github.com/tidalcycles/Dirt-Samples) - Open library of classic drum machine WAVs (808, 909, Linn, CR-78), breakbeats, bass one-shots, chords, and percussion used by TidalCycles.
+- [Pianobook](https://www.pianobook.co.uk/) - Community library of free DecentSampler (`.dspreset`) and SFZ felt pianos, Rhodes, strings, guitars, and experimental instruments (playable on Melodee Keygroup tracks).
+
 ## Guides
 
 Detailed step-by-step docs live outside this index so the main list stays easy to scan:
 
 - [Using OSes and plugins (practical guide)](docs/using-oses-and-plugins.md) - Human-friendly field guide: which OS to boot for a given session, exact sample folders and browser upload URLs (`rhythmer.local`, `melodee.local`), button combos, Resample Pad and Deep Freeze CPU tricks, and musical cheat sheets for Knob FX and synths.
+- [Building a custom Knob FX plugin (Beat Stutter walkthrough)](docs/building-a-knob-fx-plugin.md) - End-to-end Linux tutorial for building a 6-knob tempo-synced Beat Stutter effect in C++17 with the official MPC Plugin Builder SDK and Zig toolchain.
 - [Linux setup and firmware updates](docs/linux-setup.md) - Formatting microSD cards with MBR + exFAT/FAT32, manual `.img` updates and downgrades without Windows/macOS, fixing `mpc-sample.local`, USB audio/MIDI under PipeWire, and SSH access.
 - [Installing and building Knob FX plugins](docs/installing-plugins.md) - Exact `VST2 Plugins/` directory layout, `aarch64` vs. `armv7` checks, glibc 2.39 ABI limits, effects-only rules, and Linux SDK cross-compilation.
 - [Troubleshooting crashes on 1.4.0.8 and Linux](docs/troubleshooting-crashes.md) - Fixing every common failure mode: Developer Mode not saving, the 1-second autorun prompt, `noexec` SD mounts, nested zip folders, live SSH crash logs, and instant stock recovery.
