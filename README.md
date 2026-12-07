@@ -10,6 +10,7 @@ Most crashes on the MPC Sample happen because of a mismatch between firmware **1
 - **Want stock 1.4.0.8 + custom Knob FX plugins**: read [Installing plugins](docs/installing-plugins.md) before copying anything into `VST2 Plugins/`. Only 64-bit ARM (`aarch64`) effect plugins work on stock firmware.
 - **Want 1.3-only OSes** (Am MOD, MaiaOS, MPC 600 S, MPCTRACKER, DFOS, GRIDZILLA): stay on or roll back to **1.3.0.12** until those projects publish 1.4.0.8 builds.
 - **Using Linux**: read [Linux setup](docs/linux-setup.md) for MBR formatting, manual `.img` updates, fixing `mpc-sample.local`, and SSH debugging.
+- **Once everything boots**: read [Using OSes and plugins](docs/using-oses-and-plugins.md) for practical, human-friendly workflows (where each OS looks for samples, loading RHYTHMER's 69 built-in kits, Melodee Freeze/Auto Sampler tricks, and musical recipes for each Knob FX and synth).
 
 ## Contents
 
@@ -103,6 +104,7 @@ Desktop VST2/VST3 binaries will not load on the MPC Sample. Stock firmware 1.4.0
 
 Detailed step-by-step docs live outside this index so the main list stays easy to scan:
 
+- [Using OSes and plugins (practical guide)](docs/using-oses-and-plugins.md) - Human-friendly field guide: which OS to boot for a given session, exact sample folders and browser upload URLs (`rhythmer.local`, `melodee.local`), button combos, Resample Pad and Deep Freeze CPU tricks, and musical cheat sheets for Knob FX and synths.
 - [Linux setup and firmware updates](docs/linux-setup.md) - Formatting microSD cards with MBR + exFAT/FAT32, manual `.img` updates and downgrades without Windows/macOS, fixing `mpc-sample.local`, USB audio/MIDI under PipeWire, and SSH access.
 - [Installing and building Knob FX plugins](docs/installing-plugins.md) - Exact `VST2 Plugins/` directory layout, `aarch64` vs. `armv7` checks, glibc 2.39 ABI limits, effects-only rules, and Linux SDK cross-compilation.
 - [Troubleshooting crashes on 1.4.0.8 and Linux](docs/troubleshooting-crashes.md) - Fixing every common failure mode: Developer Mode not saving, the 1-second autorun prompt, `noexec` SD mounts, nested zip folders, live SSH crash logs, and instant stock recovery.

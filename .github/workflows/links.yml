@@ -21,7 +21,7 @@ jobs:
             --verbose
             --no-progress
             --max-retries 2
-            --exclude "^http://(mpc-sample|melodee)\.local"
+            --exclude "^http://(mpc-sample|melodee|rhythmer)\.local"
             --exclude "^http://192\.168\."
             --exclude "^https://www\.reddit\.com/"
             --exclude "^https://sourceforge\.net/"
