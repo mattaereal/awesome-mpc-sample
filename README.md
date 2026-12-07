@@ -41,10 +41,10 @@ All projects below run from the microSD card without modifying internal eMMC fla
 
 | Project | Focus | 1.3.0.12 | 1.4.0.8 | Cost | Notes |
 | --- | --- | :---: | :---: | --- | --- |
-| [Melodee](https://github.com/keremimo/melodee-sample) | 16-track groovebox + plugin host | Yes | Yes | Free (OSS) | On 1.4: 44.1 kHz only, no Screen Mirror |
-| [SampQOL OS](https://github.com/snarebes/SampQOL-OS) | Stock-based QOL expansion | Yes | Yes | Free | Auto-detects 1.3.0.12 and 1.4.0.8; copy both `autorun` and `autorun.sh` |
-| [Rhythmer OS](https://github.com/jazzyrhythmer/mpc-sample-rhythmer-os) | Electronic groovebox (24 engines) | Yes | Yes | Free (OSS) | Built on Melodee v0.11.0; keep `Rhythmer` and `Samples` at card root |
-| [MPC Simple](https://sourceforge.net/projects/mpcsimple/) | Classic MPC workflow in JUCE | Yes | Check | Free | Supported via MP Selector on 1.4 with `SHA256SUMS` |
+| [Melodee](https://github.com/keremimo/melodee-sample) | 16-track groovebox + plugin host | Yes | Yes | Free (OSS) | Verified on 1.4.0.8 (v0.13.1 + MP Selector 1.3.1); 44.1 kHz, no Screen Mirror |
+| [SampQOL OS](https://github.com/snarebes/SampQOL-OS) | Stock-based QOL expansion | Yes | Yes | Free | Verified on 1.4.0.8 (v0.5.1); works standalone or in MP Selector 1.3.1 |
+| [Rhythmer OS](https://github.com/jazzyrhythmer/mpc-sample-rhythmer-os) | Electronic groovebox (24 engines) | Yes | Yes | Free (OSS) | Verified on 1.4.0.8 (v0.3.0); keep `Rhythmer/` at card root |
+| [MPC Simple](https://sourceforge.net/projects/mpcsimple/) | Classic MPC workflow in JUCE | Yes | Yes | Free | Verified on 1.4.0.8 (1.0 Beta 15 via MP Selector 1.3.1 importer) |
 | [DFOS](https://getdfos.com/) | 16-track sampler OS + synths | Yes | Not yet | Free (beta) | Targets 1.3.0.12 (v0.2.0); verify releases for 1.4 builds |
 | [GRIDZILLA](https://www.thesoundfactorynj.com/gridzilla) | Grid editor, piano roll, arranger | Yes | Not yet | Free | Targets 1.3.0.12 |
 | [Am MOD](https://github.com/AlekseyMalykh/am-mod) | Arranger, mixer, synth, HS FX | Yes | Not yet | Free | Patches 1.3.0.12 stock app; includes Python Linux installer |
@@ -57,7 +57,7 @@ All projects below run from the microSD card without modifying internal eMMC fla
 - [Melodee](https://github.com/keremimo/melodee-sample) - Full 16-track groovebox built on `sample-base` with VST3/LV2/CLAP/VST2 hosting (including 32-bit ARM bridge), 3 built-in synths, SFZ/SF2/XPM/XPN/DecentSampler playback, auto-sampler, on-device stems, 41 effects, and a USB web UI at `http://melodee.local`.
 - [SampQOL OS](https://github.com/snarebes/SampQOL-OS) - Free SD-card expansion for the stock app adding 16 drum tracks, step sequencer and Track View, mixer with pad/track/submix inserts and sidechain, 128-slice chop, on-device stem separation, 16 USB audio outputs, and VST2 Knob/Insert FX on 1.4.0.8.
 - [Rhythmer OS](https://github.com/jazzyrhythmer/mpc-sample-rhythmer-os) - Electronic groovebox built on Melodee v0.11.0 for jungle, techno, house, and IDM, shipping 24 synth/drum engine entries, 69 kits, Acid generator, and a live Break Engine ([website and manual](https://jazzyrhythmer.github.io/mpc-sample/)).
-- [MPC Simple](https://sourceforge.net/projects/mpcsimple/) - JUCE-based alternative OS focused on a classic MPC workflow and MPC 2.0 project loading.
+- [MPC Simple](https://sourceforge.net/projects/mpcsimple/) - JUCE-based alternative OS focused on a classic MPC workflow, HTDemucs/Spleeter stem separation, VST2/CLAP plugin hosting, and MPC 2.0 project loading (1.0 Beta 15 verified on 1.4.0.8 via MP Selector 1.3.1).
 
 ### Firmware 1.3.0.12 only
 
@@ -87,6 +87,7 @@ Desktop VST2/VST3 binaries will not load on the MPC Sample. Stock firmware 1.4.0
 - [Sample Mods](https://samplemods.com/) - Dedicated MPC Sample mod directory tracking custom OS releases, launchers, plugins, and changelogs.
 - [FW//RADAR](https://fwradar.com/) - Firmware tracker covering Akai MPC Sample and other hardware music gear.
 - [HenrySkillz D.S.B Mod Kit](https://github.com/Holla-Back-Entertainment/henryskillz-mpc-sample-mod-kit) - Nine free insert effects (saturator, channel strip, bus compressor, EQ, crush, pump) and workflow tools for MPC Sample.
+- [Melodee Synths (Poly, PD, Chip)](https://github.com/keremimo/mpc-vst-melodee-poly) - Three free Open MPC synths from Ellic Studio with dedicated `-mpc-sample.zip` builds: [Melodee Poly](https://github.com/keremimo/mpc-vst-melodee-poly), [Melodee PD](https://github.com/keremimo/mpc-vst-melodee-pd), and [Melodee Chip](https://github.com/keremimo/mpc-vst-melodee-chip) (place in `Melodee/Plugins/`).
 
 ## Developer frameworks, emulators, and tools
 

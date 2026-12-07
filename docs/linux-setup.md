@@ -31,6 +31,29 @@ sync
 
 If you prefer, you can also format the card directly on the MPC Sample after creating the MBR partition so the unit writes the exact layout it expects.
 
+## Mounting the microSD card through the MPC (SD Card Access)
+
+You do not need an external card reader to edit files on the microSD card from Linux:
+
+1. Boot stock firmware cleanly (if a mod is crashing on boot, power on without the card, wait for stock firmware to load, reinsert the card, and press **No** on the autorun prompt).
+2. Connect the MPC Sample via a data-capable USB-C cable.
+3. Press `SHIFT + PAD 16 (PROJECT)`, turn the data encoder to **SD Card Access**, and press the encoder to expose the card as USB mass storage.
+4. On Linux, check `lsblk -f` for the new removable partition (for example `/dev/sda1`). If your desktop does not auto-mount it, mount it owned by your user (mounting exFAT with plain `sudo mount` makes it `root:root` read-only for normal users):
+
+```bash
+# Option A: mount without sudo (auto-owned by your user)
+udisksctl mount -b /dev/sdX1
+
+# Option B: manual mount owned by your user (replace 1000 with id -u / id -g if needed)
+sudo mount -o uid=1000,gid=1000 /dev/sdX1 /mnt
+```
+
+Before exiting **SD Card Access** on the MPC, always flush and unmount cleanly:
+
+```bash
+sync && sudo umount /mnt
+```
+
 ## Updating (or reinstalling) firmware on Linux
 
 Akai's v1.4.0 release notes warn that the automatic check inside `mpc-sample.local` can miss the 1.4.0 update. Use **Manual Update** with the `.img` file instead.

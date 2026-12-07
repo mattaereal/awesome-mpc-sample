@@ -7,10 +7,11 @@ Use this checklist before copying any plugin onto your microSD card from Linux.
 ## Hard rules on stock MPC Sample 1.4.0.8
 
 1. **Effects only, no instruments.** Stock MPC Sample has a 320x240 SPI screen with no GPU driver bound and no full plugin browser UI. Third-party plugins only load as **Knob FX** effects (mapped to up to 6 knob parameters). Instrument plugins with touch GUIs are for larger standalone MPCs (or for alternative OSes like Melodee that ship their own host).
-2. **64-bit ARM (`aarch64`) Linux binaries only.**
+2. **64-bit ARM (`aarch64`) Linux binaries only, and pick the `-mpc-sdk.zip` asset.**
    - Desktop Linux x86_64 `.so` plugins will crash or fail to load.
    - Windows `.dll` and macOS `.vst` / `.component` plugins will not work.
-   - Gen 1 MPC plugins compiled for 32-bit ARM (`armv7` / `armhf`) will not load on stock MPC Sample. Always pick the **`aarch64` / Gen 2 / MPC Sample** build.
+   - Gen 1 MPC plugins compiled for 32-bit ARM (`armv7` / `armhf`) will not load on stock MPC Sample.
+   - On Open MPC releases, projects often ship three archives: `-mpc-armv7.zip`, `-mpc-aarch64.zip`, and **`-mpc-sdk.zip`**. Pick **`-mpc-sdk.zip`** for `VST2 Plugins/`: it packages `plugin.json`, `*-arm64.so`, and skins in the exact folder format expected by Stock 1.4.0.8, SampQOL 1.4.0.8, and MPC Simple.
 3. **glibc 2.39 maximum.** The MPC Sample runs embedded Linux with **glibc 2.39**. If you compile on a rolling Linux distro (Arch, Fedora, Tumbleweed) using a host cross-compiler instead of the SDK's pinned Zig toolchain, the binary can pull newer `glibc` or `libmvec` symbols and fail or crash on load.
 4. **CPU budget: four Cortex-A55 cores.** The MPC Sample has the *little* cores of an MPC Live III (~1/3 single-thread speed of an A76). Heavy amp sims or reverbs tuned on a Live III can cause dropouts or watchdog resets on the Sample. Watch the **Usage Monitor** inside `MIDI Config` while testing.
 
@@ -31,6 +32,20 @@ Common mistakes that break loading on Linux:
 - **Loose `.so` files** dropped directly inside `VST2 Plugins/` without their enclosing plugin folder.
 - **Double-nested folders** created by `unzip` (for example `VST2 Plugins/my-plugin-aarch64/Brand - VST - Name/...`). Move the inner plugin folder directly under `VST2 Plugins/`.
 - **Wrong folder name or casing.** On Linux-formatted or case-aware setups, the root directory must be spelled `VST2 Plugins` with exact capitalization and a single space.
+
+## Keep effects and instruments separate (two-folder layout)
+
+If you dual-boot Stock 1.4.0.8 / SampQOL alongside Melodee or MPC Simple on the same microSD card, split plugins by type so Stock 1.4.0.8 never scans an instrument binary:
+
+- **`<SD root>/VST2 Plugins/` (effects only):** official `-mpc-sdk.zip` effect folders containing `plugin.json` and `*-arm64.so`. Shared across Stock 1.4.0.8, SampQOL 1.4.0.8, MPC Simple, and Melodee.
+- **`<SD root>/Melodee/Plugins/` (synth instruments and CLAP packs):** place Open MPC `aarch64` instrument folders (Dexed, OB-Xd, Profit-08, Clementine-XT, 8W8, OxZygen), Ellic Studio's dedicated `-mpc-sample.zip` synths (Melodee Poly, PD, Chip), and extracted `.clap` packs (such as hdslave) here. Always unzip `.clap` archives so the `.clap` binaries sit inside a subfolder rather than staying zipped.
+
+### Tested 1.4.0.8 starter set
+
+All binaries below are `ARM aarch64` with `GLIBC <= 2.35` and verified on MPC Sample 1.4.0.8:
+
+- **Knob FX (`VST2 Plugins/`, `-mpc-sdk.zip`):** PotentialHeat, PotentialPunch, PotentialPatina, PotentialGrit, PotentialWarp, VHS Vibes, Overcast, PlateauXXL, OTTmpc.
+- **Synths (`Melodee/Plugins/`):** Melodee Poly, Melodee PD, Melodee Chip, Dexed (DX7), OB-Xd, Profit-08, Clementine-XT, 8W8, OxZygen, plus extracted `hdslave` `.clap` plugins.
 
 ## Verify a plugin binary on Linux before copying it
 
