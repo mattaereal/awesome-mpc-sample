@@ -1,0 +1,29 @@
+name: Check links
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
+
+jobs:
+  link-checker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check Markdown links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --verbose
+            --no-progress
+            --max-retries 2
+            --exclude "^http://(mpc-sample|melodee)\.local"
+            --exclude "^http://192\.168\."
+            --exclude "^https://www\.reddit\.com/"
+            --exclude "^https://sourceforge\.net/"
+            README.md CONTRIBUTING.md docs/*.md
+          fail: true

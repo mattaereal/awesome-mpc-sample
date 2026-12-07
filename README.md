@@ -1,144 +1,137 @@
 # Awesome MPC Sample [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
-> A curated list of firmware resources, custom Knob FX plugins, developer tools, community OS mods, and Linux setup guides for the **Akai Professional MPC Sample**.
+> Curated list of custom operating systems, multi-boot launchers, Knob FX plugins, developer tools, and Linux setup guides for the Akai Professional MPC Sample (AC50).
+
+## Choose your path first
+
+Most crashes on the MPC Sample happen because of a mismatch between firmware **1.3.0.12** and **1.4.0.8**, or because of SD card mount rules (`noexec`, GPT vs. MBR, nested folders).
+
+- **On firmware 1.4.0.8** (current Akai release): start with [Melodee](https://github.com/keremimo/melodee-sample), [SampQOL OS](https://github.com/snarebes/SampQOL-OS), [Rhythmer OS](https://github.com/jazzyrhythmer/mpc-sample-rhythmer-os), or a 1.4-ready launcher like [SampleBoot](https://github.com/pxcm/SampleBoot) or [MP Selector](https://github.com/fomoPhil/mpselector). Read [Troubleshooting crashes](docs/troubleshooting-crashes.md) first: Developer Mode is only saved after a clean shutdown, and the boot prompt stays on screen for about one second.
+- **Want stock 1.4.0.8 + custom Knob FX plugins**: read [Installing plugins](docs/installing-plugins.md) before copying anything into `VST2 Plugins/`. Only 64-bit ARM (`aarch64`) effect plugins work on stock firmware.
+- **Want 1.3-only OSes** (Am MOD, MaiaOS, MPC 600 S, MPCTRACKER, DFOS, GRIDZILLA): stay on or roll back to **1.3.0.12** until those projects publish 1.4.0.8 builds.
+- **Using Linux**: read [Linux setup](docs/linux-setup.md) for MBR formatting, manual `.img` updates, fixing `mpc-sample.local`, and SSH debugging.
 
 ## Contents
 
-- [Official Resources](#official-resources)
-- [What's New in Firmware v1.4](#whats-new-in-firmware-v14)
-- [Custom Knob FX Plugins & SDK (v1.4+)](#custom-knob-fx-plugins--sdk-v14)
-- [Custom OS Mods, Bootloaders & Emulators](#custom-os-mods-bootloaders--emulators)
-- [Linux Installation, Updates & Dev Setup](#linux-installation-updates--dev-setup)
-  - [Updating Firmware on Linux](#updating-firmware-on-linux)
-  - [Fixing `mpc-sample.local` on Linux](#fixing-mpc-samplelocal-on-linux)
-  - [SSH & Remote Screen (v1.4 Developer Mode)](#ssh--remote-screen-v14-developer-mode)
-  - [Building Custom Plugins on Linux](#building-custom-plugins-on-linux)
-- [Hardware & Storage Notes](#hardware--storage-notes)
+- [Official resources](#official-resources)
+- [Custom operating systems](#custom-operating-systems)
+- [Multi-OS bootloaders](#multi-os-bootloaders)
+- [Plugins, catalogs, and SDK](#plugins-catalogs-and-sdk)
+- [Developer frameworks, emulators, and tools](#developer-frameworks-emulators-and-tools)
+- [Guides](#guides)
+- [Hardware reference](#hardware-reference)
 - [Communities](#communities)
 - [Contributing](#contributing)
 - [License](#license)
 
----
+## Official resources
 
-## Official Resources
+- [Akai Pro MPC Sample Downloads](https://www.akaipro.com/downloads-and-support/downloads/?product=MPC%20Sample) - Official hub for firmware `.img` files, Windows/macOS updaters, drivers, and manuals.
+- [MPC Sample Firmware Downloads](https://www.akaipro.com/downloads-and-support/downloads/firmware/mpc/sample/) - Direct firmware download page.
+- [Akai Updater Manifest (JSON)](https://imb-web-az0x-updates.s3.amazonaws.com/mpc-sample/mpc-sample.version.json) - Machine-readable manifest pointing to the current official `.img` release (useful on Linux when the web updater misses an update).
+- [MPC Sample 1.4.0 Release Notes (PDF)](https://cdn.inmusicbrands.com/akai/sample/MPC%20Sample%201.4.0%20Release%20Notes.pdf) - Full changelog, known issues, and developer notes for v1.4.0.
+- [MPC Sample Firmware Update Guide](https://support.akaipro.com/en/support/solutions/articles/69000877649-mpc-sample-firmware-update) - Official desktop updater and manual browser upload instructions.
+- [MPC Sample 1.4 Dev Enhancements (Beta) FAQ](https://support.inmusicstore.com/en/support/solutions/articles/69000885361-mpc-sample-1-4-dev-enhancements-beta-frequently-asked-questions) - Official docs for custom Knob FX plugins, Developer Mode, USB SSH, screenshots, and Remote Screen.
 
-- [Akai Pro — MPC Sample Downloads](https://www.akaipro.com/downloads-and-support/downloads/?product=MPC%20Sample) — Official hub for firmware `.img` files, Windows/macOS updaters, drivers, and user manuals.
-- [MPC Sample Firmware Downloads](https://www.akaipro.com/downloads-and-support/downloads/firmware/mpc/sample/) — Direct firmware download page.
-- [MPC Sample 1.4.0 Release Notes (PDF)](https://cdn.inmusicbrands.com/akai/sample/MPC%20Sample%201.4.0%20Release%20Notes.pdf) — Full changelog, known issues, and developer notes for v1.4.0.
-- [MPC Sample Firmware Update Guide](https://support.akaipro.com/en/support/solutions/articles/69000877649-mpc-sample-firmware-update) — Official desktop updater and manual web-upload instructions.
-- [MPC Sample 1.4 Dev Enhancements (Beta) FAQ](https://support.inmusicstore.com/en/support/solutions/articles/69000885361-mpc-sample-1-4-dev-enhancements-beta-frequently-asked-questions) — Official documentation for custom plugins, Developer Mode, SSH, screenshots, and Remote Screen.
+## Custom operating systems
 
----
+All projects below run from the microSD card without modifying internal eMMC flash. Removing the card or renaming `autorun` / `autorun.sh` returns the unit to stock firmware.
 
-## What's New in Firmware v1.4
+### Compatibility matrix
 
-Firmware **v1.4.0** transforms the MPC Sample into an open-plugin platform while adding several workflow upgrades:
+| Project | Focus | 1.3.0.12 | 1.4.0.8 | Cost | Notes |
+| --- | --- | :---: | :---: | --- | --- |
+| [Melodee](https://github.com/keremimo/melodee-sample) | 16-track groovebox + plugin host | Yes | Yes | Free (OSS) | On 1.4: 44.1 kHz only, no Screen Mirror |
+| [SampQOL OS](https://github.com/snarebes/SampQOL-OS) | Stock-based QOL expansion | Yes | Yes | Free | Auto-detects 1.3.0.12 and 1.4.0.8; copy both `autorun` and `autorun.sh` |
+| [Rhythmer OS](https://github.com/jazzyrhythmer/mpc-sample-rhythmer-os) | Electronic groovebox (24 engines) | Yes | Yes | Free (OSS) | Built on Melodee v0.11.0; keep `Rhythmer` and `Samples` at card root |
+| [MPC Simple](https://sourceforge.net/projects/mpcsimple/) | Classic MPC workflow in JUCE | Yes | Check | Free | Supported via MP Selector on 1.4 with `SHA256SUMS` |
+| [DFOS](https://getdfos.com/) | 16-track sampler OS + synths | Yes | Not yet | Free (beta) | Targets 1.3.0.12 (v0.2.0); verify releases for 1.4 builds |
+| [GRIDZILLA](https://www.thesoundfactorynj.com/gridzilla) | Grid editor, piano roll, arranger | Yes | Not yet | Free | Targets 1.3.0.12 |
+| [Am MOD](https://github.com/AlekseyMalykh/am-mod) | Arranger, mixer, synth, HS FX | Yes | Not yet | Free | Patches 1.3.0.12 stock app; includes Python Linux installer |
+| [MaiaOS](https://github.com/rosen-wav/MaiaOS---Mpc-Sample-CFW) | Timeline DAW + 2-deck DJ mode | Yes | No | Free (OSS) | Anchored to 1.3.0.12 |
+| [MPC 600 S](https://github.com/LA-2500/MPC-600-S) | MPC 3000 style OS + stems | Yes | Not yet | Free | Verifies `autorun.check` SHA-256 on boot |
+| [MPCTRACKER](https://github.com/jeffwebb-to/mpc-sample-tracker) | 8-track ProTracker `.mod` tracker | Yes | Not yet | Free (MIT) | Developed on 1.3.0.12; early hardware testing |
 
-- **Dev Enhancements (Beta):** Enable via `SHIFT + PAD 8 (MIDI Config)` → `Dev Enhancements (Beta)`. Unlocks custom Knob FX plugins, USB SSH access, Remote Screen + audio sharing, PNG screenshots (saved to `/Screenshots` on your microSD card), and prompted `autorun` scripts at the card root.
-- **Resample Pad:** Render a pad's active Knob FX directly into the sample so you can stack multiple effects sequentially.
-- **Auto-Playback After Sequence-Length Recording:** Samples recorded to sequence length begin playing back immediately when recording finishes, enabling live looper workflows.
-- **16-Level Tune (Scale Modes):** Play pitched samples across all 16 pads constrained to a chosen musical scale (chromatic mode remains available).
-- **Sample Preview Volume & Step Edit Previews:** Hold `SHIFT` in the Sample Select browser for a Preview Volume slider, and toggle Preview inside Step Edit to audition events while scrolling.
-- **Usage Monitor:** Inspect real-time CPU, RAM, internal disk, and microSD card usage from MIDI Config (essential when testing third-party plugins).
+### Works on firmware 1.4.0.8 and 1.3.0.12
 
----
+- [Melodee](https://github.com/keremimo/melodee-sample) - Full 16-track groovebox built on `sample-base` with VST3/LV2/CLAP/VST2 hosting (including 32-bit ARM bridge), 3 built-in synths, SFZ/SF2/XPM/XPN/DecentSampler playback, auto-sampler, on-device stems, 41 effects, and a USB web UI at `http://melodee.local`.
+- [SampQOL OS](https://github.com/snarebes/SampQOL-OS) - Free SD-card expansion for the stock app adding 16 drum tracks, step sequencer and Track View, mixer with pad/track/submix inserts and sidechain, 128-slice chop, on-device stem separation, 16 USB audio outputs, and VST2 Knob/Insert FX on 1.4.0.8.
+- [Rhythmer OS](https://github.com/jazzyrhythmer/mpc-sample-rhythmer-os) - Electronic groovebox built on Melodee v0.11.0 for jungle, techno, house, and IDM, shipping 24 synth/drum engine entries, 69 kits, Acid generator, and a live Break Engine ([website and manual](https://jazzyrhythmer.github.io/mpc-sample/)).
+- [MPC Simple](https://sourceforge.net/projects/mpcsimple/) - JUCE-based alternative OS focused on a classic MPC workflow and MPC 2.0 project loading.
 
-## Custom Knob FX Plugins & SDK (v1.4+)
+### Firmware 1.3.0.12 only
 
-> **Note:** Desktop VST2 plugins will **not** work on the MPC Sample. Plugins must be compiled specifically for 64-bit ARM Linux using the MPC Plugin SDK or Open MPC toolchain and placed in a `VST2 Plugins` folder at the root of your microSD card. Third-party plugins run in-process without crash isolation—save your project before testing new effects and check the Usage Monitor if you hear dropouts.
+- [DFOS](https://getdfos.com/) - Independent 16-track sampler OS by Damon Flores with 7 built-in instruments, grid/step editor, clip matrix, mixer with LUFS mastering meters, stem splitter, 16-channel USB audio out, and MPC 2.x/3.x expansion loading.
+- [GRIDZILLA](https://www.thesoundfactorynj.com/gridzilla) - Step-grid and piano-roll environment adding instruments, MIDI editing, note nudging, transposition, song arrangement, mixer, and effect automation.
+- [Am MOD](https://github.com/AlekseyMalykh/am-mod) - Stock-app mod for 1.3.0.12 adding an arranger, joint MIDI/audio recording, mixer, synth, 18-channel USB audio, 4 DSP effects, and 16 bundled Henry Skillz effects, with a cross-platform Python installer for Linux.
+- [MaiaOS](https://github.com/rosen-wav/MaiaOS---Mpc-Sample-CFW) - Open-source custom firmware for 1.3.0.12 adding a timeline workflow, synth engines, multisampling, two-deck DJ mode (Mixxx beat-grid), AutoTune, and Airwindows effects.
+- [MPC 600 S](https://github.com/LA-2500/MPC-600-S) - Sampler and sequencer modeled after the classic MPC 3000 OS, with timing correct, swing, arpeggiator, S600 programs, and optional stem separation models.
+- [MPCTRACKER](https://github.com/jeffwebb-to/mpc-sample-tracker) - Eight-track MOD tracker in the spirit of ProTracker and Impulse Tracker that loads WAV samples and plays `.mod` files directly from the SD card.
 
-- [MPC Plugin Builder SDK](https://github.com/inmusic-software/mpc-plugin-builder-sdk) — Official MIT-licensed SDK from inMusic/Akai for building custom effects (and instruments for larger MPCs) in C++ or via an AI coding agent workflow.
-- [Open MPC Plugin Catalog](https://open-mpc.github.io/) — Browsable community catalog of free, checksummed standalone VST2 plugins and add-ins with an MPC Sample compatibility filter.
-- [open-mpc/mpc-vst-plugins](https://github.com/open-mpc/mpc-vst-plugins) — Community plugin toolchain, porting guides, Skin Studio, benchmarks, and add-ins (including screen drawing helpers for MPC Sample).
-- [Sample Mods](https://samplemods.com/) — Community directory tracking MPC Sample mods, custom firmwares, plugins, and release changelogs.
+## Multi-OS bootloaders
 
----
+Keep stock firmware and multiple custom OSes on one microSD card and choose at power-on with the data dial.
 
-## Custom OS Mods, Bootloaders & Emulators
+- [SampleBoot](https://github.com/pxcm/SampleBoot) - Lightweight boot selector supporting both 1.3.0.12 and 1.4.0.8 (use v1.0.6+ for 1.4 fixes and `/dev/fb0` handling); drop each OS into `autorun/mods/`, customize colors via the [online theme editor](https://sampleboot.com/theme-editor.html), and read boot diagnostics from `autorun/sampleboot/last-boot.log`.
+- [MP Selector](https://github.com/fomoPhil/mpselector) - Cover Flow and Library launcher supporting 1.3.0.12 and 1.4.0.8 (use v1.3.1+ for SampQOL on 1.4.0.8); includes a browser/CLI firmware importer (`node importer/cli.mjs`) and defines the [MP Selector Standard](https://github.com/fomoPhil/mpselector/blob/main/docs/STANDARD.md) so quitting an OS returns cleanly to the menu.
 
-> **Firmware Compatibility Warning (v1.3 vs. v1.4):** Firmware v1.4 requires OS mods hooked into the v1.3 binary to be rebuilt against v1.4, and changes how `autorun` scripts launch (Developer Mode must be enabled and you must confirm the boot prompt). Check each project's supported firmware version before updating past `1.3.0.12`.
+## Plugins, catalogs, and SDK
 
-- [Melodee](https://github.com/keremimo/melodee-sample) — Full alternative groovebox OS built on `sample-base` featuring 16 tracks, VST3/LV2/CLAP/VST2 plugin hosting, stem separation, SFZ/SF2/XPM/DecentSampler playback, chord progressions, and a web UI at `http://melodee.local`. *(Supports `1.3.0.12` and `1.4.0.7`/`1.4.0.8` with Developer Mode enabled; runs at 44.1 kHz without Screen Mirror on 1.4.)*
-- [SampQOL OS](https://github.com/snarebes/SampQOL-OS) — Free SD-card quality-of-life mod adding 16 drum tracks, step sequencer, Track View, mixer with pad/track/submix inserts and sidechain, 128-slice chop, on-device stem separation, and 16 USB outputs. *(Requires firmware `1.3.0.12`.)*
-- [SampleBoot](https://github.com/pxcm/SampleBoot) — Non-destructive multi-OS boot selector from a single microSD card; choose between stock firmware, Melodee, SampQOL OS, or MPC Simple at power-on with the encoder. *(Tested on firmware `1.3.0.12`.)*
-- [MPC Simple](https://sourceforge.net/projects/mpcsimple/) — Ground-up JUCE-based alternative OS aiming for a classic MPC workflow with modern enhancements and MPC 2.0 project loading.
-- [mpc-sample-emulator](https://github.com/Phenix2417/mpc-sample-emulator) — Run the MPC Sample firmware and test SD-card mods like SampleBoot and SampQOL inside a Linux environment (including Android's Debian Linux Terminal).
+Desktop VST2/VST3 binaries will not load on the MPC Sample. Stock firmware 1.4.0.8 runs **64-bit ARM (`aarch64`) Linux VST2 effect plugins** as Knob FX only (up to 6 mapped parameters), loaded in-process without crash isolation. See [Installing plugins](docs/installing-plugins.md) before testing.
 
----
+- [MPC Plugin Builder SDK](https://github.com/inmusic-software/mpc-plugin-builder-sdk) - Official MIT-licensed SDK from inMusic/Akai for building native ARM64 Knob FX effects (and instruments for larger MPCs) in C++ on Linux, macOS, or Windows using Zig or GNU toolchains.
+- [Open MPC Plugin Catalog](https://open-mpc.github.io/) - Checksummed community catalog of free standalone VST2 plugins, add-ins, and device patches with MPC Sample compatibility labels.
+- [open-mpc/mpc-vst-plugins](https://github.com/open-mpc/mpc-vst-plugins) - Community porting toolchain, Skin Studio, benchmarks, and the essential [MPC Sample platform brief](https://github.com/open-mpc/mpc-vst-plugins/blob/main/docs/MPC_SAMPLE.md).
+- [MPC VST](https://mpcvst.com/) - Directory of free standalone MPC effect and instrument plugins.
+- [RunMPC](https://runmpc.com/) - Community hub indexing standalone MPC apps, custom OS releases, plugins, and games.
+- [Sample Mods](https://samplemods.com/) - Dedicated MPC Sample mod directory tracking custom OS releases, launchers, plugins, and changelogs.
+- [FW//RADAR](https://fwradar.com/) - Firmware tracker covering Akai MPC Sample and other hardware music gear.
+- [HenrySkillz D.S.B Mod Kit](https://github.com/Holla-Back-Entertainment/henryskillz-mpc-sample-mod-kit) - Nine free insert effects (saturator, channel strip, bus compressor, EQ, crush, pump) and workflow tools for MPC Sample.
 
-## Linux Installation, Updates & Dev Setup
+## Developer frameworks, emulators, and tools
 
-Akai only ships desktop firmware updaters for Windows and macOS. On Linux, you can update firmware, access SSH, and build custom plugins natively without Wine or a VM.
+- [sample-base](https://github.com/keremimo/sample-base) - Open-source JUCE starter framework for building standalone MPC Sample apps targeting 1.3.0.12, 1.4.0.7, and 1.4.0.8 (powers Melodee and Rhythmer OS).
+- [Virtual MPC Sample](https://github.com/orrpunk-art/virtual-mpc-sample) - Runs unmodified stock 1.3.0.12 or 1.4.0.8 firmware in QEMU with a full interactive browser front/rear panel, root SSH, `strace`, `autorun` testing, and a complete stock screen map.
+- [mpc-sample-emulator](https://github.com/Phenix2417/mpc-sample-emulator) - Runs stock 1.3.0 firmware and SD-card mods (SampleBoot, SampQOL) inside the Debian Linux Terminal on Pixel/Android phones.
+- [MPCTK (MPC Sample Toolkit)](https://github.com/tarikcampos/MPC-Sample-Toolkit) - Open-source Python CLI and PySide6 GUI for reading, editing, and generating hardware-validated `.xpj` projects, chromatic/scale pad banks, and WAV injections.
+- [MPC Sample Kit Maker](https://github.com/WorldLinkStudio/mpcsample) - Web and desktop tool for building drum kits on a 16-pad layout and exporting `.xpj` projects for MPC Sample hardware.
+- [MPC Sample Secrets](https://github.com/c1t1zen1/MPC-Sample-Secrets) - Reference indexing hardware shortcuts, hidden menus, firmware tables, and internal FX parameters.
+- [MP DOOM](https://github.com/fomoPhil/mp-doom) - Playable DOOM port for the MPC Sample (runs directly or via MP Selector).
 
-### Updating Firmware on Linux
+## Guides
 
-> **Tip:** Akai's v1.4.0 release notes note that the automatic `mpc-sample.local` web updater can miss the 1.4.0 update. Use **Manual Update** with the `.img` file instead.
+Detailed step-by-step docs live outside this index so the main list stays easy to scan:
 
-1. Download the manual firmware `.img` file from the [Akai Pro MPC Sample Downloads](https://www.akaipro.com/downloads-and-support/downloads/?product=MPC%20Sample) page.
-2. Connect the MPC Sample to your Linux machine using a data-capable USB-C cable and power it on.
-3. Open `http://mpc-sample.local` (or `http://192.168.155.1` if mDNS is unavailable) in your browser.
-4. Select **Manual Firmware Upload** / **Manual Update**, pick the downloaded `.img` file, and wait for the unit to reboot automatically. Do not unplug the cable during the update.
+- [Linux setup and firmware updates](docs/linux-setup.md) - Formatting microSD cards with MBR + exFAT/FAT32, manual `.img` updates and downgrades without Windows/macOS, fixing `mpc-sample.local`, USB audio/MIDI under PipeWire, and SSH access.
+- [Installing and building Knob FX plugins](docs/installing-plugins.md) - Exact `VST2 Plugins/` directory layout, `aarch64` vs. `armv7` checks, glibc 2.39 ABI limits, effects-only rules, and Linux SDK cross-compilation.
+- [Troubleshooting crashes on 1.4.0.8 and Linux](docs/troubleshooting-crashes.md) - Fixing every common failure mode: Developer Mode not saving, the 1-second autorun prompt, `noexec` SD mounts, nested zip folders, live SSH crash logs, and instant stock recovery.
 
-### Fixing `mpc-sample.local` on Linux
+## Hardware reference
 
-If your browser cannot reach `http://mpc-sample.local` over USB:
+Verified device facts from hardware dumps and inMusic published source (`open-mpc/mpc-vst-plugins`):
 
-1. **Try the direct USB IP first:** Open `http://192.168.155.1` in a private/incognito browser window.
-2. **Verify mDNS (`avahi-daemon`):** Ensure `avahi-daemon` is installed and active (`sudo systemctl enable --now avahi-daemon`) and that `/etc/nsswitch.conf` includes `mdns_minimal [NOTFOUND=return]` before `dns`.
-3. **NetworkManager USB interface binding:** On distros using NetworkManager (such as Manjaro/KDE Plasma or Fedora), create a dedicated Wired connection profile restricted specifically to the MPC's USB network interface (commonly `usb0`), save it, reconnect, and reload `http://mpc-sample.local` in a private window.
-
-### SSH & Remote Screen (v1.4 Developer Mode)
-
-1. On the MPC Sample, press `SHIFT + PAD 8 (MIDI Config)` and scroll to **Dev Enhancements (Beta)**.
-2. Enable **Developer Mode** (starts the USB SSH server) and/or **Remote Screen**.
-3. Check the **Remote Screen** page on the hardware for the generated address and password.
-4. Connect from a Linux terminal:
-
-```bash
-ssh root@<mpc-address>
-```
-
-> **Security Note:** Remote Screen video and shared audio are unencrypted—anyone on the same network with the displayed password can view your screen and hear audio.
-
-### Building Custom Plugins on Linux
-
-The official [MPC Plugin Builder SDK](https://github.com/inmusic-software/mpc-plugin-builder-sdk) runs natively on Linux with minimal setup:
-
-- **Requirements:** `git` and **Python 3.9+**. The build script (`tools/build.py`) automatically fetches the Zig cross-compiler on first run (GNU cross-compilers and Docker are also supported—see `docs/building.md` in the SDK repo).
-- **Deploying to MPC Sample:** Compile your effect plugin, mount the microSD card (directly or via the MPC Sample's **SD Card Access** mode), and copy the compiled plugin folder into `VST2 Plugins/` at the root of the card.
-- **Loading on Hardware:** Enable **Custom Plug-In Support** inside `Dev Enhancements (Beta)`. Your effect will appear at the bottom of the **Knob FX** list.
-
----
-
-## Hardware & Storage Notes
-
-- **microSD Formatting:** Format cards as **exFAT** for cross-OS compatibility and SD-card mods.
-- **Card Speed:** Use a reputable UHS-I (V30 / A2) microSD card—v1.4 lists a known `"Disk Too Slow"` warning when scrubbing through long streaming samples.
-- **USB Audio on Linux:** The MPC Sample works as a class-compliant USB audio/MIDI device under PipeWire/ALSA.
-- **Backup Rule:** Always back up your microSD card before installing custom firmware mods or testing beta plugins. To revert any SD-card `autorun` mod back to stock, power off the unit, remove the card, and rename the root `autorun` folder (e.g., to `autorun-off`).
-
----
+| Component | Specification |
+| --- | --- |
+| SoC | Rockchip RK3566, 4x Cortex-A55 @ 1.8 GHz (`performance` governor, `aarch64`) |
+| Memory and storage | 2 GB RAM, 7.6 GB eMMC (`/content` 3.9 GB, `/data` 1.7 GB), microSD at `/media/<label>` |
+| OS and ABI | Embedded Linux (`az07`), PREEMPT_RT kernel (6.12 on 1.3; 6.18 + `LoadPin` on 1.4), glibc 2.39 |
+| Display | 320x240 ST7796S SPI panel, 16-bit RGB565 / XR24, no GPU driver bound |
+| Audio and USB | AK4558 stereo codec (44.1 kHz, period 128); USB-C gadget carries UAC2 audio + MIDI + NCM network |
+| Radios | None (no Wi-Fi or Bluetooth enabled in board config) |
+| SD card mount | Mounted by `edisksd` with `nodev,noexec,nosuid,nosymfollow` (binaries must run from RAM/tmpfs) |
 
 ## Communities
 
-- [r/mpcsample](https://www.reddit.com/r/mpcsample/) — Dedicated subreddit for MPC Sample workflows, v1.4 news, and custom firmware releases.
-- [r/mpcdev](https://www.reddit.com/r/mpcdev/) — Developer community for MPC Plugin SDK, Open MPC, and firmware modding.
-- [r/mpcusers](https://www.reddit.com/r/mpcusers/) — General Akai MPC community for sampling tips, kits, and hardware troubleshooting.
-
----
+- [r/mpcsample](https://www.reddit.com/r/mpcsample/) - Dedicated subreddit for MPC Sample workflows, firmware updates, and custom OS releases.
+- [r/mpcdev](https://www.reddit.com/r/mpcdev/) - Developer community for MPC Plugin SDK, Open MPC, and firmware research.
+- [r/mpcusers](https://www.reddit.com/r/mpcusers/) - General Akai MPC community for sampling tips, kits, and hardware troubleshooting.
 
 ## Contributing
 
-Contributions are welcome! Please read the contribution guidelines before opening a pull request:
-
-1. Ensure every added resource is actively maintained, clearly described, and notes its **supported firmware version** (`1.3.0.12`, `1.4+`, or both).
-2. Keep descriptions concise, objective, and ending with a period.
-3. Add one item per pull request when possible so changes are easy to review.
-
----
+Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request so every new entry includes verified firmware compatibility, pricing/license status, and a working link.
 
 ## License
 
-[![CC0](https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/cc-zero.svg)](https://creativecommons.org/publicdomain/zero/1.0/)
+[![CC0](https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/cc-zero.svg)](LICENSE)
 
-To the extent possible under law, the contributors have waived all copyright and related or neighboring rights to this work.
+To the extent possible under law, the contributors have waived all copyright and related or neighboring rights to this work. See [LICENSE](LICENSE).
