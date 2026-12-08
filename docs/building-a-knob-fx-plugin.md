@@ -2,7 +2,7 @@
 
 On firmware `1.4.0.8`, the MPC Sample runs native 64-bit ARM (`aarch64`) C++17 VST2 effects as **Knob FX** using Akai's MIT-licensed [MPC Plugin Builder SDK](https://github.com/inmusic-software/mpc-plugin-builder-sdk). You do not need JUCE, Steinberg VST2 headers, Windows, or macOS. Everything builds on Linux with Python 3.9+ and the SDK's built-in Zig cross-compiler.
 
-This walkthrough builds a real, performance-ready **Beat Stutter** effect mapped to the MPC Sample's 6 knob slots (3 normal + 3 with `SHIFT`).
+This walkthrough builds a **Beat Stutter** buffer-freeze effect mapped to the MPC Sample's 6 knob slots (3 normal + 3 with `SHIFT`). If you want a **live rhythmic slicer / trance gate** that keeps the beat moving forward with alternating Left/Right auto-pan and a resonant filter envelope (ShaperBox / Boss Slicer style), see the ready-to-build [Rhythm Slicer](../plugins/Rhythm%20Slicer/README.md) plugin included in this repository.
 
 ## 1. Design the 6 knobs first
 

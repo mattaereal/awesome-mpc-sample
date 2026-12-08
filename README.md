@@ -4,6 +4,8 @@
 
 ## Choose your path first
 
+New to modding the MPC Sample? Start with **[Start here: 10-minute 1.4.0.8 SD card setup guide](docs/quickstart-sd-setup.md)** for a plain-English glossary, the exact SD card folder map, and drag-and-drop multi-boot instructions for Windows, macOS, and Linux (no terminal required).
+
 Most crashes on the MPC Sample happen because of a mismatch between firmware **1.3.0.12** and **1.4.0.8**, or because of SD card mount rules (`noexec`, GPT vs. MBR, nested folders).
 
 - **On firmware 1.4.0.8** (current Akai release): start with [Melodee](https://github.com/keremimo/melodee-sample), [SampQOL OS](https://github.com/snarebes/SampQOL-OS), [Rhythmer OS](https://github.com/jazzyrhythmer/mpc-sample-rhythmer-os), or a 1.4-ready launcher like [SampleBoot](https://github.com/pxcm/SampleBoot) or [MP Selector](https://github.com/fomoPhil/mpselector). Read [Troubleshooting crashes](docs/troubleshooting-crashes.md) first: Developer Mode is only saved after a clean shutdown, and the boot prompt stays on screen for about one second.
@@ -139,6 +141,7 @@ Melodee and RHYTHMER OS stream `.sfz`, `.sf2`, `.dspreset`, and WAV files straig
 
 Detailed step-by-step docs live outside this index so the main list stays easy to scan:
 
+- [Start here: 10-minute 1.4.0.8 SD card setup guide](docs/quickstart-sd-setup.md) - Zero-terminal, cross-platform walkthrough (Windows, macOS, Linux) with a plain-English glossary, exact SD card folder tree, MP Selector `Add Firmware.html` drag-and-drop setup, and clean effects vs. synths plugin layout.
 - [Using OSes and plugins (practical guide)](docs/using-oses-and-plugins.md) - Human-friendly field guide: which OS to boot for a given session, exact sample folders and browser upload URLs (`rhythmer.local`, `melodee.local`), button combos, Resample Pad and Deep Freeze CPU tricks, and musical cheat sheets for Knob FX and synths.
 - [Building a custom Knob FX plugin (Beat Stutter walkthrough)](docs/building-a-knob-fx-plugin.md) - End-to-end Linux tutorial for building a 6-knob tempo-synced Beat Stutter effect in C++17 with the official MPC Plugin Builder SDK and Zig toolchain.
 - [Linux setup and firmware updates](docs/linux-setup.md) - Formatting microSD cards with MBR + exFAT/FAT32, manual `.img` updates and downgrades without Windows/macOS, fixing `mpc-sample.local`, USB audio/MIDI under PipeWire, and SSH access.

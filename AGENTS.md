@@ -5,11 +5,13 @@ Guidance for coding agents maintaining `mattaereal/awesome-mpc-sample` or assist
 ## Repository map
 
 - `README.md` - Curated awesome list, `1.3.0.12` vs. `1.4.0.8` custom OS compatibility matrix, and hardware reference table. Keep it scannable; do not add long tutorials here.
+- `docs/quickstart-sd-setup.md` - Beginner-friendly 10-minute multi-boot 1.4.0.8 SD card setup guide (Windows, macOS, Linux, visual folder map, plain-English glossary).
 - `docs/using-oses-and-plugins.md` - Human-friendly musical guide (OS selection, sample/plugin folder map, button workflows, Knob FX and synth cheat sheets).
 - `docs/linux-setup.md` - MBR + exFAT formatting, SD Card Access with Linux `uid`/`gid` mount options, manual `.img` updates/downgrades, `mpc-sample.local`, and USB SSH.
 - `docs/installing-plugins.md` - `VST2 Plugins/` layout, Open MPC `-mpc-sdk.zip` selection, two-folder split (effects vs. instruments), and Linux `file`/`readelf` ABI checks.
 - `docs/building-a-knob-fx-plugin.md` - Compile-tested walkthrough for building a 6-knob `aarch64` Knob FX plugin on Linux with `mpc-plugin-builder-sdk` and Zig.
 - `docs/troubleshooting-crashes.md` - `1.4.0.8` autorun traps, MP Selector `run.sh` foreground rule, `noexec` SD mount behavior, and USB SSH crash logging.
+- `plugins/Rhythm Slicer/` - Ready-to-build 6-knob BPM-synced rhythmic slicer/trance gate + L/R auto-pan + SVF filter Knob FX plugin (`plugin.json`, `src/RhythmSlicer.cpp`, `README.md`).
 - `CONTRIBUTING.md`, `.github/PULL_REQUEST_TEMPLATE.md`, `.github/workflows/links.yml`, `LICENSE` (CC0 1.0).
 
 ## Verified hardware and firmware invariants
