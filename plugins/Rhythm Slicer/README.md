@@ -2,6 +2,12 @@
 
 Automated rhythmic slicer for turning sustained vocals, Rhodes chords, synth pads, or loops into bouncing stereo grooves while the live audio keeps moving forward. Features a continuous live **Speed** knob (with a hands-free 2-bar `1/8 -> 1/128` Auto-Prog riser at max), resonant state-variable **Cutoff** & **Reso** filter envelope, 6 stereo **Pan Modes** (including `Random`), and a built-in tempo-synced **Space** stereo ping-pong echo + diffused reverb wash.
 
+## Quick install (no compiling needed)
+
+1. Download **`rhythm-slicer-2.0.0-mpc.zip`** from the [Rhythm Slicer v2.0.0 release](https://github.com/mattaereal/awesome-mpc-sample/releases/tag/rhythm-slicer-v2.0.0) and unzip it.
+2. Copy the `mattaereal - VST - Rhythm Slicer` folder into `VST2 Plugins/` at the top level of your MPC Sample microSD card.
+3. Safely eject, reboot the MPC Sample (with **Dev Enhancements (Beta)** -> **Custom Plug-In Support** on), and pick **Rhythm Slicer** at the bottom of Knob FX.
+
 ## 6-knob layout
 
 | Knob | Normal (live performance) | With `SHIFT` (vibe & sculpting) |
