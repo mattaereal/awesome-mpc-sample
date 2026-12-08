@@ -23,11 +23,11 @@ cd mpc-plugin-builder-sdk
 python3 tools/new_plugin.py "Beat Stutter" --vendor "YourName" --kind effect
 ```
 
-This creates `plugins/BeatStutter/` containing `plugin.json` and `src/`.
+This creates `plugins/Beat Stutter/` containing `plugin.json` and `src/BeatStutter.cpp`.
 
 ## 3. Configure `plugin.json` for Knob FX
 
-Open `plugins/BeatStutter/plugin.json` and map the 0-based parameter indices (`knobs` and `shiftKnobs`) plus `shortName` (12 characters max, displayed on the MPC Sample screen):
+Open `plugins/Beat Stutter/plugin.json` and map the 0-based parameter indices (`knobs` and `shiftKnobs`) plus `shortName` (12 characters max, displayed on the MPC Sample screen). Notice `Rate` stays at index `0` while `Stutter` is at index `1` (mapped to K1), because the MPC host toggles parameter `0` (`0 -> 1 -> 0`) during `prepare()`:
 
 ```json
 {
@@ -42,8 +42,8 @@ Open `plugins/BeatStutter/plugin.json` and map the 0-based parameter indices (`k
   "category": "Effect",
   "shortName": "Beat Stutter",
   "knobs": [
-    { "parameter": 0, "label": "Stutter" },
-    { "parameter": 1, "label": "Rate" },
+    { "parameter": 1, "label": "Stutter" },
+    { "parameter": 0, "label": "Rate" },
     { "parameter": 2, "label": "Gate" }
   ],
   "shiftKnobs": [
@@ -60,24 +60,28 @@ Open `plugins/BeatStutter/plugin.json` and map the 0-based parameter indices (`k
 
 Keep `uid` (`YrSt` here) unique across your plugins and identical to `MPC_FOURCC('Y', 'r', 'S', 't')` in C++.
 
-## 4. Write the Beat Stutter DSP (`src/plugin.cpp`)
+## 4. Write the Beat Stutter DSP (`src/BeatStutter.cpp`)
 
 A good stutter effect follows four hard rules for the MPC Sample's PREEMPT_RT audio thread:
 
 1. **Zero heap allocation in `process()`.** Pre-allocate the stereo ring buffer once inside `prepare()`.
-2. **Always de-click slice loops.** Apply a short 3 ms ramp at the start and end of each repeated slice, or every repeat will pop.
+2. **Always de-click slice loops and toggle edges.** Apply a short 3 ms ramp at slice boundaries plus a 5 ms engage crossfade so latching or releasing mid-drum-hit never clicks.
 3. **Sync to host tempo cleanly.** Use `ctx.transport.bpm` with `mpc::dsp::beatsToSamples()` from `dsp/tempo.h` (which falls back to 120 BPM if the host transport is stopped).
 4. **Stay light on four Cortex-A55 cores.** A ring buffer + linear interpolation + one-pole low-pass uses under 2% of one core.
 
-Replace the generated `src/plugin.cpp` with:
+Replace the generated `src/BeatStutter.cpp` with:
 
 ```cpp
+// Beat Stutter - a 6-knob tempo-synced stutter Knob FX for Akai MPC Sample
+// SPDX-License-Identifier: MIT
+
 #include "mpc_plugin.h"
 #include "dsp/math.h"
 #include "dsp/onepole.h"
 #include "dsp/smoother.h"
 #include "dsp/tempo.h"
 
+#include <algorithm>
 #include <cmath>
 #include <vector>
 
@@ -86,41 +90,41 @@ using namespace mpc::dsp;
 class BeatStutter : public mpc::Plugin
 {
 public:
-    enum Params { kStutter, kRate, kGate, kPitch, kFilter, kMix, kNumParams };
-
-    static mpc::PluginInfo makeInfo()
+    enum ParamIndex
     {
-        mpc::PluginInfo i;
-        i.name = "Beat Stutter";
-        i.vendor = "YourName";
-        i.uniqueId = MPC_FOURCC('Y', 'r', 'S', 't');
-        i.version = 1000;
-        i.isInstrument = false;
-        i.numInputs = 2;
-        i.numOutputs = 2;
-        i.tailSamples = 0;
-        return i;
-    }
+        kRate = 0,   // kept at index 0 so host prepare() nudge has zero side effects
+        kStutter,    // Off / On: latches the latest tempo-synced slice
+        kGate,       // 15..100 % active slice length per repeat
+        kPitch,      // -12..+12 semitones playback speed
+        kFilter,     // 400..18000 Hz low-pass filter on the stuttered signal
+        kMix,        // 0..100 % wet/dry
+        kNumParams
+    };
 
     BeatStutter() : mpc::Plugin(makeInfo())
     {
         using namespace mpc;
-        addParam(boolParam  ("stutter", "Stutter", false));
         addParam(choiceParam("rate",    "Rate",    divisionNames(), kDivisionSixteenth));
-        addParam(floatParam ("gate",    "Gate",    15.0f, 100.0f, 85.0f, "%", 0));
-        addParam(floatParam ("pitch",   "Pitch",  -12.0f,  12.0f,  0.0f, "st", 1));
-        addParam(logParam   ("filter",  "Filter", 400.0f, 18000.0f, 16000.0f, "Hz", 0));
-        addParam(floatParam ("mix",     "Mix",      0.0f, 100.0f, 100.0f, "%", 0));
+        addParam(boolParam  ("stutter", "Stutter", false));
+        addParam(floatParam ("gate",    "Gate",     15.0f,   100.0f,    85.0f, "%",  0));
+        addParam(floatParam ("pitch",   "Pitch",   -12.0f,    12.0f,     0.0f, "st", 1));
+        addParam(logParam   ("filter",  "Filter",  400.0f, 18000.0f, 16000.0f, "Hz", 0));
+        addParam(floatParam ("mix",     "Mix",       0.0f,   100.0f,   100.0f, "%",  0));
+
+        // Program 0 is loaded by MPC Sample on startup.
+        addProgram("1/16 Stutter", {static_cast<float>(kDivisionSixteenth), 0.0f, 85.0f,  0.0f, 16000.0f, 100.0f});
+        addProgram("1/32 Choppy",  {static_cast<float>(kDivisionSixteenth - 2), 0.0f, 55.0f, 0.0f, 12000.0f, 100.0f});
+        addProgram("Tape Drop",    {static_cast<float>(kDivisionEighth),    0.0f, 95.0f, -5.0f,  4500.0f, 100.0f});
     }
 
     void prepare(double sampleRate, int /*maxBlockSize*/) override
     {
-        sr_ = sampleRate;
-        // 4 seconds covers 1/1 at 60 BPM with room to spare.
-        bufSize_ = static_cast<int>(sampleRate * 4.0) + 16;
-        bufL_.assign(bufSize_, 0.0f);
-        bufR_.assign(bufSize_, 0.0f);
-        mixSmooth_.setTime(15.0f, sampleRate);
+        sr_ = sampleRate > 1000.0 ? sampleRate : 44100.0;
+        bufSize_ = static_cast<int>(sr_ * 4.0) + 16;
+        bufL_.assign(static_cast<size_t>(bufSize_), 0.0f);
+        bufR_.assign(static_cast<size_t>(bufSize_), 0.0f);
+        mixSmooth_.setTime(15.0f, sr_);
+        engageSmooth_.setTime(5.0f, sr_);
         reset();
     }
 
@@ -136,10 +140,16 @@ public:
         lpL_.reset();
         lpR_.reset();
         mixSmooth_.snap(get(kMix) * 0.01f);
+        engageSmooth_.snap(0.0f);
     }
 
     void process(mpc::ProcessContext& ctx) override
     {
+        if (ctx.numFrames <= 0 || ctx.outputs == nullptr || ctx.numOutputs <= 0)
+            return;
+        if (bufSize_ <= 16)
+            prepare(ctx.sampleRate, ctx.numFrames);
+
         const bool active = getBool(kStutter);
         const float sliceF = beatsToSamples(divisionBeats(getInt(kRate)), ctx.transport.bpm, ctx.sampleRate);
         const int targetLen = static_cast<int>(clamp(sliceF, 64.0f, static_cast<float>(bufSize_ - 4)));
@@ -150,80 +160,96 @@ public:
         lpL_.setCutoff(get(kFilter), ctx.sampleRate);
         lpR_.setCutoff(get(kFilter), ctx.sampleRate);
         mixSmooth_.setTarget(get(kMix) * 0.01f);
+        engageSmooth_.setTarget(active ? 1.0f : 0.0f);
 
-        const float* inL = ctx.inputs[0];
-        const float* inR = ctx.numInputs > 1 ? ctx.inputs[1] : ctx.inputs[0];
+        const float* inL = (ctx.inputs != nullptr && ctx.numInputs > 0) ? ctx.inputs[0] : nullptr;
+        const float* inR = (ctx.inputs != nullptr && ctx.numInputs > 1) ? ctx.inputs[1] : inL;
         float* outL = ctx.outputs[0];
-        float* outR = ctx.outputs[1];
+        float* outR = (ctx.numOutputs > 1) ? ctx.outputs[1] : nullptr;
 
         for (int i = 0; i < ctx.numFrames; ++i)
         {
-            const float dryL = inL[i];
-            const float dryR = inR[i];
+            const float dryL = inL ? inL[i] : 0.0f;
+            const float dryR = inR ? inR[i] : 0.0f;
             const float mix = mixSmooth_.process();
+            const float engage = engageSmooth_.process();
 
             if (!active)
             {
-                // Continuously record live audio into the ring buffer while idle.
-                bufL_[writePos_] = dryL;
-                bufR_[writePos_] = dryR;
+                bufL_[static_cast<size_t>(writePos_)] = dryL;
+                bufR_[static_cast<size_t>(writePos_)] = dryR;
                 writePos_ = (writePos_ + 1) % bufSize_;
-                latched_ = false;
-                outL[i] = dryL;
-                outR[i] = dryR;
-                continue;
+                if (engage < 0.0005f)
+                {
+                    latched_ = false;
+                    if (outL) outL[i] = dryL;
+                    if (outR) outR[i] = dryR;
+                    continue;
+                }
             }
 
-            if (!latched_)
+            if (active && !latched_)
             {
-                // Capture the most recent tempo-synced slice on the rising edge.
                 sliceLen_ = targetLen;
                 sliceStart_ = (writePos_ - sliceLen_ + bufSize_) % bufSize_;
                 readPhase_ = 0.0;
                 latched_ = true;
             }
-            else if (targetLen != sliceLen_)
+            else if (latched_ && targetLen != sliceLen_)
             {
-                // Let the user tighten or widen the stutter rate live while latched.
                 sliceLen_ = targetLen;
-                if (readPhase_ >= sliceLen_) readPhase_ = std::fmod(readPhase_, static_cast<double>(sliceLen_));
+                if (readPhase_ >= static_cast<double>(sliceLen_))
+                    readPhase_ = std::fmod(readPhase_, static_cast<double>(sliceLen_));
             }
 
-            const float gateLen = std::max(fadeSamples * 2.0f, static_cast<float>(sliceLen_) * gateFrac);
-            float env = 1.0f;
-            if (readPhase_ >= gateLen)
+            float wetL = dryL;
+            float wetR = dryR;
+            if (latched_)
             {
-                env = 0.0f;
+                const float gateLen = std::max(fadeSamples * 2.0f, static_cast<float>(sliceLen_) * gateFrac);
+                float env = 1.0f;
+                if (readPhase_ >= gateLen)
+                    env = 0.0f;
+                else if (readPhase_ < fadeSamples)
+                    env = static_cast<float>(readPhase_) / fadeSamples;
+                else if (readPhase_ > gateLen - fadeSamples)
+                    env = (gateLen - static_cast<float>(readPhase_)) / fadeSamples;
+
+                const int idx0 = (sliceStart_ + static_cast<int>(readPhase_)) % bufSize_;
+                const int idx1 = (idx0 + 1) % bufSize_;
+                const float frac = static_cast<float>(readPhase_ - std::floor(readPhase_));
+
+                wetL = (bufL_[static_cast<size_t>(idx0)] + (bufL_[static_cast<size_t>(idx1)] - bufL_[static_cast<size_t>(idx0)]) * frac) * env;
+                wetR = (bufR_[static_cast<size_t>(idx0)] + (bufR_[static_cast<size_t>(idx1)] - bufR_[static_cast<size_t>(idx0)]) * frac) * env;
+                wetL = lpL_.process(wetL);
+                wetR = lpR_.process(wetR);
+
+                readPhase_ += pitchRatio;
+                if (readPhase_ >= static_cast<double>(sliceLen_))
+                    readPhase_ -= static_cast<double>(sliceLen_);
             }
-            else if (readPhase_ < fadeSamples)
-            {
-                env = static_cast<float>(readPhase_) / fadeSamples;
-            }
-            else if (readPhase_ > gateLen - fadeSamples)
-            {
-                env = (gateLen - static_cast<float>(readPhase_)) / fadeSamples;
-            }
 
-            // Linear interpolation for smooth pitch shifts.
-            const int idx0 = (sliceStart_ + static_cast<int>(readPhase_)) % bufSize_;
-            const int idx1 = (idx0 + 1) % bufSize_;
-            const float frac = static_cast<float>(readPhase_ - std::floor(readPhase_));
-
-            float wetL = (bufL_[idx0] + (bufL_[idx1] - bufL_[idx0]) * frac) * env;
-            float wetR = (bufR_[idx0] + (bufR_[idx1] - bufR_[idx0]) * frac) * env;
-            wetL = lpL_.process(wetL);
-            wetR = lpR_.process(wetR);
-
-            readPhase_ += pitchRatio;
-            if (readPhase_ >= static_cast<double>(sliceLen_))
-                readPhase_ -= static_cast<double>(sliceLen_);
-
-            outL[i] = dryL + (wetL - dryL) * mix;
-            outR[i] = dryR + (wetR - dryR) * mix;
+            const float blend = mix * engage;
+            if (outL) outL[i] = dryL + (wetL - dryL) * blend;
+            if (outR) outR[i] = dryR + (wetR - dryR) * blend;
         }
     }
 
 private:
+    static mpc::PluginInfo makeInfo()
+    {
+        mpc::PluginInfo info;
+        info.name         = "Beat Stutter";
+        info.vendor       = "YourName";
+        info.uniqueId     = MPC_FOURCC('Y', 'r', 'S', 't');
+        info.version      = 1000;
+        info.isInstrument = false;
+        info.numInputs    = 2;
+        info.numOutputs   = 2;
+        info.tailSamples  = 1;
+        return info;
+    }
+
     double sr_ = 44100.0;
     int bufSize_ = 0;
     std::vector<float> bufL_, bufR_;
@@ -234,6 +260,7 @@ private:
     double readPhase_ = 0.0;
     OnePoleLP lpL_, lpR_;
     Smoother mixSmooth_;
+    Smoother engageSmooth_;
 };
 
 MPC_PLUGIN_ENTRY(BeatStutter)
@@ -245,26 +272,26 @@ Run `tools/build.py`. On the first run, it fetches the pinned Zig toolchain into
 
 ```bash
 # Build native + arm32 + arm64 + deployable folder and run validator
-python3 tools/build.py plugins/BeatStutter
+python3 tools/build.py "plugins/Beat Stutter" --no-ui
 
 # Or build 64-bit ARM for MPC Sample only (faster iteration)
-python3 tools/build.py plugins/BeatStutter --target arm64 --no-ui
+python3 tools/build.py "plugins/Beat Stutter" --target arm64 --no-ui
 ```
 
 Run the validator manually any time to verify `VSTPluginMain`, architecture, and `glibc <= 2.39`:
 
 ```bash
-python3 tools/validate.py plugins/BeatStutter
+python3 tools/validate.py "plugins/Beat Stutter"
 ```
 
-You can also audition the plugin locally on Linux before touching the SD card by building the desktop target (`python3 tools/build.py plugins/BeatStutter --target desktop` -> copy `build/desktop/...` to `~/.vst` for Reaper/Carla) or running the SDK's `host_sim` (`docs/install-and-test.md` in the SDK repo).
+You can also audition the plugin locally on Linux before touching the SD card by building the desktop target (`python3 tools/build.py "plugins/Beat Stutter" --target desktop` -> copy `build/desktop/...` to `~/.vst` for Reaper/Carla) or running the SDK's `host_sim` (`docs/install-and-test.md` in the SDK repo).
 
 ## 6. Deploy to your MPC Sample
 
 1. Mount your microSD card via **SD Card Access** (see [Linux setup](linux-setup.md#mounting-the-microsd-card-through-the-mpc-sd-card-access)).
 2. Copy the built folder directly into `VST2 Plugins/`:
    ```bash
-   cp -r "plugins/BeatStutter/build/YourName - VST - Beat Stutter" "/mnt/VST2 Plugins/"
+   cp -r "plugins/Beat Stutter/build/YourName - VST - Beat Stutter" "/mnt/VST2 Plugins/"
    sync && sudo umount /mnt
    ```
 3. Exit **SD Card Access** and cold-reboot the MPC Sample (plugins scan at boot).
