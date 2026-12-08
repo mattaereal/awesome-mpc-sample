@@ -47,12 +47,21 @@ All projects below run from the microSD card without modifying internal eMMC fla
 | [SampQOL OS](https://github.com/snarebes/SampQOL-OS) | Stock-based QOL expansion | Yes | Yes | Free | Verified on 1.4.0.8 (v0.5.1); works standalone or in MP Selector 1.3.1 |
 | [Rhythmer OS](https://github.com/jazzyrhythmer/mpc-sample-rhythmer-os) | Electronic groovebox (24 engines) | Yes | Yes | Free (OSS) | Verified on 1.4.0.8 (v0.3.0); keep `Rhythmer/` at card root |
 | [MPC Simple](https://sourceforge.net/projects/mpcsimple/) | Classic MPC workflow in JUCE | Yes | Yes | Free | Verified on 1.4.0.8 (1.0 Beta 15 via MP Selector 1.3.1 importer) |
+| [MPC SXL](https://github.com/jsensurreal/mpc-sxl-releases) | 32-track mod, CLAP, NAM, USB host | Yes | Yes | Free (alpha) | Needs its own SD card (runs from root `autorun/`, not inside MP Selector) |
+| [ArpeggiGator](https://github.com/OSCILLUNE/ArpeggiGator) | Dual-firmware arpeggiator mod | Yes | Yes | Free | Works on 1.3.0.12 and 1.4.0.8 |
+| [MPC Sample MINIMOD](https://github.com/ioma8/mpc-minimod) | Lightweight stock QOL mod | Yes | Yes | Free | AutoTrim, octave shift, stock workflow on 1.3.0.12 and 1.4.0.8 |
+| [EPICYCLE](https://github.com/tubedigga/EPICYCLE) | Tombola physics looping app | Yes | Yes | Free | Standalone looping environment targeting 1.4.x |
+| [SampleTERM](https://github.com/OSCILLUNE/SampleTERM) | On-device Bash Linux terminal | No | Yes | Free | Type shell commands directly with the pads on 1.4.0.8 |
 | [DFOS](https://getdfos.com/) | 16-track sampler OS + synths | Yes | Not yet | Free (beta) | Targets 1.3.0.12 (v0.2.0); verify releases for 1.4 builds |
 | [GRIDZILLA](https://www.thesoundfactorynj.com/gridzilla) | Grid editor, piano roll, arranger | Yes | Not yet | Free | Targets 1.3.0.12 |
 | [Am MOD](https://github.com/AlekseyMalykh/am-mod) | Arranger, mixer, synth, HS FX | Yes | Not yet | Free | Patches 1.3.0.12 stock app; includes Python Linux installer |
 | [MaiaOS](https://github.com/rosen-wav/MaiaOS---Mpc-Sample-CFW) | Timeline DAW + 2-deck DJ mode | Yes | No | Free (OSS) | Anchored to 1.3.0.12 |
 | [MPC 600 S](https://github.com/LA-2500/MPC-600-S) | MPC 3000 style OS + stems | Yes | Not yet | Free | Verifies `autorun.check` SHA-256 on boot |
 | [MPCTRACKER](https://github.com/jeffwebb-to/mpc-sample-tracker) | 8-track ProTracker `.mod` tracker | Yes | Not yet | Free (MIT) | Developed on 1.3.0.12; early hardware testing |
+| [FM1EXXLSAMPLE](https://github.com/sunskiefer/FM1EXXLSAMPLE) | 190 M-VAVE FM-1 synth engines | Yes | Not yet | Free (OSS) | Runs open-source FM-1 engines on 1.3.0.12 |
+| [FM-STEP](https://github.com/DarrenAlexanderCole/fm-step) | 8-track FM/wavetable groovebox | Yes | Not yet | Free | Targets 1.3.0.12 |
+| [LoopPad](https://github.com/larsoholm/LoopPad) | 4- or 8-track live looper app | Yes | Not yet | Free | Synced loop layouts with waveforms on 1.3.0.12 |
+| [KAOSAMPLE](https://github.com/omarhuertasllc-ops/kaosample-beta) | Stems, looper, scale/chord add-on | Yes | Not yet | Free (beta) | Targets 1.3.0.12 |
 
 ### Works on firmware 1.4.0.8 and 1.3.0.12
 
@@ -60,6 +69,11 @@ All projects below run from the microSD card without modifying internal eMMC fla
 - [SampQOL OS](https://github.com/snarebes/SampQOL-OS) - Free SD-card expansion for the stock app adding 16 drum tracks, step sequencer and Track View, mixer with pad/track/submix inserts and sidechain, 128-slice chop, on-device stem separation, 16 USB audio outputs, and VST2 Knob/Insert FX on 1.4.0.8.
 - [Rhythmer OS](https://github.com/jazzyrhythmer/mpc-sample-rhythmer-os) - Electronic groovebox built on Melodee v0.11.0 for jungle, techno, house, and IDM, shipping 24 synth/drum engine entries, 69 kits, Acid generator, and a live Break Engine ([website and manual](https://jazzyrhythmer.github.io/mpc-sample/)).
 - [MPC Simple](https://sourceforge.net/projects/mpcsimple/) - JUCE-based alternative OS focused on a classic MPC workflow, HTDemucs/Spleeter stem separation, VST2/CLAP plugin hosting, and MPC 2.0 project loading (1.0 Beta 15 verified on 1.4.0.8 via MP Selector 1.3.1).
+- [MPC SXL](https://github.com/jsensurreal/mpc-sxl-releases) - Early-alpha mod by Jsen Surreal adding up to 32 tracks, sequence launching, Sample Library, CLAP hosting, NAM amp modeling, and multi-channel USB host/audio routing (supports 1.3.0.12 and 1.4.0.8; run on its own SD card rather than inside MP Selector).
+- [ArpeggiGator](https://github.com/OSCILLUNE/ArpeggiGator) - Dual-firmware (1.3.0.12 and 1.4.0.8) performance arpeggiator mod for the MPC Sample.
+- [MPC Sample MINIMOD](https://github.com/ioma8/mpc-minimod) - Lightweight SD-card mod for 1.3.0.12 and 1.4.0.8 that keeps the stock MPC Sample workflow while adding AutoTrim and octave shifting.
+- [EPICYCLE](https://github.com/tubedigga/EPICYCLE) - Standalone looping environment featuring a Tombola physics sequencer that triggers pads from bouncing balls (targets 1.4.x).
+- [SampleTERM](https://github.com/OSCILLUNE/SampleTERM) - On-device interactive Bash Linux terminal for firmware 1.4.0.8 typed with the pads or data dial.
 
 ### Firmware 1.3.0.12 only
 
@@ -69,6 +83,10 @@ All projects below run from the microSD card without modifying internal eMMC fla
 - [MaiaOS](https://github.com/rosen-wav/MaiaOS---Mpc-Sample-CFW) - Open-source custom firmware for 1.3.0.12 adding a timeline workflow, synth engines, multisampling, two-deck DJ mode (Mixxx beat-grid), AutoTune, and Airwindows effects.
 - [MPC 600 S](https://github.com/LA-2500/MPC-600-S) - Sampler and sequencer modeled after the classic MPC 3000 OS, with timing correct, swing, arpeggiator, S600 programs, and optional stem separation models.
 - [MPCTRACKER](https://github.com/jeffwebb-to/mpc-sample-tracker) - Eight-track MOD tracker in the spirit of ProTracker and Impulse Tracker that loads WAV samples and plays `.mod` files directly from the SD card.
+- [FM1EXXLSAMPLE](https://github.com/sunskiefer/FM1EXXLSAMPLE) - Runs 190 open-source M-VAVE FM-1 synth engines on the MPC Sample (1.3.0.12).
+- [FM-STEP](https://github.com/DarrenAlexanderCole/fm-step) - Eight-track FM and wavetable synth/sampler groovebox for firmware 1.3.0.12.
+- [LoopPad](https://github.com/larsoholm/LoopPad) - Synchronized 4- or 8-track live looping app with waveform displays for firmware 1.3.0.12.
+- [KAOSAMPLE](https://github.com/omarhuertasllc-ops/kaosample-beta) - SD-card add-on for 1.3.0.12 adding stem export, looper, scale/chord tools, and master EQ.
 
 ## Multi-OS bootloaders
 
@@ -89,6 +107,10 @@ Desktop VST2/VST3 binaries will not load on the MPC Sample. Stock firmware 1.4.0
 - [Sample Mods](https://samplemods.com/) - Dedicated MPC Sample mod directory tracking custom OS releases, launchers, plugins, and changelogs.
 - [FW//RADAR](https://fwradar.com/) - Firmware tracker covering Akai MPC Sample and other hardware music gear.
 - [HenrySkillz D.S.B Mod Kit](https://github.com/Holla-Back-Entertainment/henryskillz-mpc-sample-mod-kit) - Nine free insert effects (saturator, channel strip, bus compressor, EQ, crush, pump) and workflow tools for MPC Sample.
+- [Loopsy](https://github.com/GreasyCratez/Loopsy) - Free 1.4.0+ Knob FX modifier looper with up to 8 undo/redo layers and tape ageing.
+- [Loopop's Free 1.4 Plugins & FM-1 Porting Guide](https://www.patreon.com/loopop/posts/v1-4-is-here-to-176262196) - Free downloads of Delay Highway and 3 Track Looper Knob FX plus the AI-assisted FM-1 app porting walkthrough featured in [Loopop's 1.4 video](https://www.youtube.com/watch?v=sA9RmpaC8bc).
+- [Rhythm Slicer (in this repo)](plugins/Rhythm%20Slicer/README.md) - Open-source 6-knob BPM-synced rhythmic slicer/trance gate with alternating L/R auto-pan and resonant SVF filter envelope ready to build with the MPC Plugin Builder SDK.
+- [hdslave Synths & Drum Machines](https://github.com/hdslave/hdslave-Synths-and-Drum-Machines) - Eleven free `aarch64` CLAP instruments and effects (TB-MPC-3-P-0, Reverie, Cortex Filter, MoonBass, Nexus, Necronomicon, Psychic, Foundry, Anvil, Machine, Mystik) for Melodee.
 - [Melodee Synths (Poly, PD, Chip)](https://github.com/keremimo/mpc-vst-melodee-poly) - Three free Open MPC synths from Ellic Studio with dedicated `-mpc-sample.zip` builds: [Melodee Poly](https://github.com/keremimo/mpc-vst-melodee-poly), [Melodee PD](https://github.com/keremimo/mpc-vst-melodee-pd), and [Melodee Chip](https://github.com/keremimo/mpc-vst-melodee-chip) (place in `Melodee/Plugins/`).
 
 ## Developer frameworks, emulators, and tools
@@ -98,8 +120,11 @@ Desktop VST2/VST3 binaries will not load on the MPC Sample. Stock firmware 1.4.0
 - [mpc-sample-emulator](https://github.com/Phenix2417/mpc-sample-emulator) - Runs stock 1.3.0 firmware and SD-card mods (SampleBoot, SampQOL) inside the Debian Linux Terminal on Pixel/Android phones.
 - [MPCTK (MPC Sample Toolkit)](https://github.com/tarikcampos/MPC-Sample-Toolkit) - Open-source Python CLI and PySide6 GUI for reading, editing, and generating hardware-validated `.xpj` projects, chromatic/scale pad banks, and WAV injections.
 - [MPC Sample Kit Maker](https://github.com/WorldLinkStudio/mpcsample) - Web and desktop tool for building drum kits on a 16-pad layout and exporting `.xpj` projects for MPC Sample hardware.
+- [Le Resampler](https://github.com/flug/Le-Resampler) - Desktop sample library manager that scans, tags, previews, and exports categorized WAV folders straight to your MPC Sample microSD card.
 - [MPC Sample Secrets](https://github.com/c1t1zen1/MPC-Sample-Secrets) - Reference indexing hardware shortcuts, hidden menus, firmware tables, and internal FX parameters.
 - [MP DOOM](https://github.com/fomoPhil/mp-doom) - Playable DOOM port for the MPC Sample (runs directly or via MP Selector).
+- [Beat-Train](https://github.com/drose030/beat-train-mpc-sample) - Pad-based drum rhythm game for firmware 1.3.0.12.
+- [MPC TIC-80](https://github.com/garrettjwilke/mpc-tic80) - Fantasy-console game player packaged as an SD-card app for firmware 1.3.0.12.
 
 ## Free legal samples, breaks, and instruments
 

@@ -25,5 +25,6 @@ jobs:
             --exclude "^http://192\.168\."
             --exclude "^https://www\.reddit\.com/"
             --exclude "^https://sourceforge\.net/"
-            README.md CONTRIBUTING.md docs/*.md
+            --exclude "^https://www\.patreon\.com/"
+            README.md CONTRIBUTING.md AGENTS.md docs/*.md "plugins/Rhythm Slicer/README.md"
           fail: true
