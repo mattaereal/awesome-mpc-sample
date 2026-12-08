@@ -1,7 +1,7 @@
 {
   "name": "Rhythm Slicer",
   "manufacturer": "mattaereal",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "format": "vst2",
   "kind": "effect",
   "uid": "MqM8",
@@ -21,7 +21,7 @@
   ],
   "file32": "VST/rhythm-slicer-arm32.so",
   "file64": "VST/rhythm-slicer-arm64.so",
-  "description": "BPM-synced rhythmic slicer and trance gate with alternating L/R auto-pan and resonant filter envelope.",
+  "description": "BPM-synced rhythmic slicer, trance gate, and progressive 1/8-to-1/128 stutter riser with alternating L/R auto-pan and resonant filter envelope.",
   "author": "mattaereal",
   "url": "https://github.com/mattaereal/awesome-mpc-sample",
   "license": "MIT"

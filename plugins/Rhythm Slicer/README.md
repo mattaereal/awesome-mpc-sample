@@ -1,12 +1,12 @@
-# Rhythm Slicer (Knob FX for Akai MPC Sample 1.4.0.8)
+# Rhythm Slicer v1.1.0 (Knob FX for Akai MPC Sample 1.4.0.8)
 
-BPM-synced rhythmic slicer and trance gate with alternating Left/Right stereo auto-pan and a resonant state-variable filter envelope. Keeps your live audio moving forward while turning chords, vocals, synth pads, or loops into bouncing stereo grooves.
+BPM-synced rhythmic slicer, trance gate, and progressive `1/8 -> 1/16 -> 1/32 -> 1/64 -> 1/128` stutter riser with alternating Left/Right stereo auto-pan and a resonant state-variable filter envelope. Keeps your live audio moving forward while turning chords, vocals, synth pads, or loops into bouncing stereo grooves.
 
 ## 6-knob layout
 
 | Knob | Normal | With `SHIFT` |
 | --- | --- | --- |
-| **K1** | **Pattern** (12 grooves: Trance Gate, 1/8, 1/16, 1/32, 1/8T, House Pump, UKG Skip, Tresillo, Broken Beat, Build 8->32, Swell Pump, Auto-Pan) | **Pan** (0% center to 100% alternating L/R stereo bounce) |
+| **K1** | **Pattern** (14 grooves: **Progressive** 2-bar `1/8 -> 1/128` default, **Prog 4-Bar** `1/4 -> 1/128`, Trance Gate, 1/8, 1/16, 1/32, 1/64, 1/8T, House Pump, UKG Skip, Tresillo, Broken Beat, Swell Pump, Auto-Pan) | **Pan** (0% center to 100% alternating L/R stereo bounce) |
 | **K2** | **Cutoff** (120 Hz to 18 kHz resonant low-pass filter) | **Shape** (10% crisp plucks to 100% smooth swells) |
 | **K3** | **Depth** (0% dry original to 100% full effect) | **Reso** (0% to 100% filter resonance + rhythmic filter-envelope snap) |
 
