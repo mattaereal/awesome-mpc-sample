@@ -1,7 +1,7 @@
 {
   "name": "Rhythm Slicer",
   "manufacturer": "mattaereal",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "format": "vst2",
   "kind": "effect",
   "uid": "MqM8",
@@ -10,18 +10,18 @@
   "category": "Effect",
   "shortName": "Rhythm Slice",
   "knobs": [
-    { "parameter": 0, "label": "Pattern" },
+    { "parameter": 0, "label": "Speed" },
     { "parameter": 1, "label": "Cutoff" },
-    { "parameter": 2, "label": "Depth" }
+    { "parameter": 2, "label": "Space" }
   ],
   "shiftKnobs": [
-    { "parameter": 3, "label": "Pan" },
-    { "parameter": 4, "label": "Shape" },
-    { "parameter": 5, "label": "Reso" }
+    { "parameter": 3, "label": "Pan Mode" },
+    { "parameter": 4, "label": "Reso" },
+    { "parameter": 5, "label": "Shape" }
   ],
   "file32": "VST/rhythm-slicer-arm32.so",
   "file64": "VST/rhythm-slicer-arm64.so",
-  "description": "BPM-synced rhythmic slicer, trance gate, and progressive 1/8-to-1/128 stutter riser with alternating L/R auto-pan and resonant filter envelope.",
+  "description": "Automated rhythmic slicer with continuous Speed (plus Auto-Prog riser at max), resonant SVF Cutoff/Reso, 6 Pan Modes (Auto L/R, Random, Wave, Center, Left, Right), and built-in stereo Space echo/reverb.",
   "author": "mattaereal",
   "url": "https://github.com/mattaereal/awesome-mpc-sample",
   "license": "MIT"

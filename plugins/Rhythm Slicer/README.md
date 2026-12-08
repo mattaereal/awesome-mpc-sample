@@ -1,14 +1,14 @@
-# Rhythm Slicer v1.1.0 (Knob FX for Akai MPC Sample 1.4.0.8)
+# Rhythm Slicer v2.0.0 (Knob FX for Akai MPC Sample 1.4.0.8)
 
-BPM-synced rhythmic slicer, trance gate, and progressive `1/8 -> 1/16 -> 1/32 -> 1/64 -> 1/128` stutter riser with alternating Left/Right stereo auto-pan and a resonant state-variable filter envelope. Keeps your live audio moving forward while turning chords, vocals, synth pads, or loops into bouncing stereo grooves.
+Automated rhythmic slicer for turning sustained vocals, Rhodes chords, synth pads, or loops into bouncing stereo grooves while the live audio keeps moving forward. Features a continuous live **Speed** knob (with a hands-free 2-bar `1/8 -> 1/128` Auto-Prog riser at max), resonant state-variable **Cutoff** & **Reso** filter envelope, 6 stereo **Pan Modes** (including `Random`), and a built-in tempo-synced **Space** stereo ping-pong echo + diffused reverb wash.
 
 ## 6-knob layout
 
-| Knob | Normal | With `SHIFT` |
+| Knob | Normal (live performance) | With `SHIFT` (vibe & sculpting) |
 | --- | --- | --- |
-| **K1** | **Pattern** (14 grooves: **Progressive** 2-bar `1/8 -> 1/128` default, **Prog 4-Bar** `1/4 -> 1/128`, Trance Gate, 1/8, 1/16, 1/32, 1/64, 1/8T, House Pump, UKG Skip, Tresillo, Broken Beat, Swell Pump, Auto-Pan) | **Pan** (0% center to 100% alternating L/R stereo bounce) |
-| **K2** | **Cutoff** (120 Hz to 18 kHz resonant low-pass filter) | **Shape** (10% crisp plucks to 100% smooth swells) |
-| **K3** | **Depth** (0% dry original to 100% full effect) | **Reso** (0% to 100% filter resonance + rhythmic filter-envelope snap) |
+| **K1** | **Speed** (`0%` off/bypass, `1%..97%` smooth `1 Hz..36 Hz` slice rate, `98%..100%` hands-free 2-bar `1/8 -> 1/128` Auto-Prog riser) | **Pan Mode** (`Auto L/R`, `Random`, `Wave`, `Center`, `Left`, `Right`) |
+| **K2** | **Cutoff** (`120 Hz` dark underwater to `18 kHz` wide open resonant low-pass) | **Reso** (`0%` smooth filter to `100%` resonant filter-envelope pluck on every slice) |
+| **K3** | **Space** (`0%` tight dry chops to `100%` tempo-synced stereo ping-pong echo + lush diffuse reverb cloud) | **Shape** (`15%` razor-sharp choppy stabs to `100%` smooth breathing swells) |
 
 ## Build and install on Linux
 
