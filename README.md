@@ -54,6 +54,7 @@ All projects below run from the microSD card without modifying internal eMMC fla
 | [MPC Sample MINIMOD](https://github.com/ioma8/mpc-minimod) | Lightweight stock QOL mod | Yes | Yes | Free | AutoTrim, octave shift, stock workflow on 1.3.0.12 and 1.4.0.8 |
 | [EPICYCLE](https://github.com/tubedigga/EPICYCLE) | Tombola physics looping app | Yes | Yes | Free | Standalone looping environment targeting 1.4.x |
 | [SampleTERM](https://github.com/OSCILLUNE/SampleTERM) | On-device Bash Linux terminal | No | Yes | Free | Type shell commands directly with the pads on 1.4.0.8 |
+| [MPC Quest OS](https://github.com/mattaereal/mpc-quest) | Gamified beatmaking tutorial OS | Not tested | Yes | Free (MIT) | 4-lane x 4-row-color rhythm highway, declarative Cartridges, Browser Simulator, MP Selector Standard v1 |
 | [DFOS](https://getdfos.com/) | 16-track sampler OS + synths | Yes | Not yet | Free (beta) | Targets 1.3.0.12 (v0.2.0); verify releases for 1.4 builds |
 | [GRIDZILLA](https://www.thesoundfactorynj.com/gridzilla) | Grid editor, piano roll, arranger | Yes | Not yet | Free | Targets 1.3.0.12 |
 | [Am MOD](https://github.com/AlekseyMalykh/am-mod) | Arranger, mixer, synth, HS FX | Yes | Not yet | Free | Patches 1.3.0.12 stock app; includes Python Linux installer |
@@ -76,6 +77,7 @@ All projects below run from the microSD card without modifying internal eMMC fla
 - [MPC Sample MINIMOD](https://github.com/ioma8/mpc-minimod) - Lightweight SD-card mod for 1.3.0.12 and 1.4.0.8 that keeps the stock MPC Sample workflow while adding AutoTrim and octave shifting.
 - [EPICYCLE](https://github.com/tubedigga/EPICYCLE) - Standalone looping environment featuring a Tombola physics sequencer that triggers pads from bouncing balls (targets 1.4.x).
 - [SampleTERM](https://github.com/OSCILLUNE/SampleTERM) - On-device interactive Bash Linux terminal for firmware 1.4.0.8 typed with the pads or data dial.
+- [MPC Quest OS](https://github.com/mattaereal/mpc-quest) - Open-source standalone tutorial OS for firmware 1.4.0.8 teaching finger drumming and MPC hardware layout with a 4-lane x 4-row-color highway, community Cartridges (`cartridge.json`), MP Selector support, and a zero-overhead WASM Browser Simulator.
 
 ### Firmware 1.3.0.12 only
 
